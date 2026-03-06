@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>carmy</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&family=Bebas+Neue&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div id="welcome-screen">
+    <div class="welcome-inner">
+      <div class="welcome-glyph">✦</div>
+      <h1 class="welcome-name">carmy</h1>
+      <p class="welcome-sub">personal space · enter freely</p>
+    </div>
+  </div>
+
+  <div class="bg-layer"></div>
+  <div class="noise-layer"></div>
+  <div class="overlay"></div>
+
+  <!-- Password Gate -->
+  <div id="pw-gate" class="pw-gate hidden">
+    <div class="pw-box">
+      <div class="pw-corners">
+        <span class="pw-c tl"></span><span class="pw-c tr"></span>
+        <span class="pw-c bl"></span><span class="pw-c br"></span>
+      </div>
+      <p class="pw-label">/ locked</p>
+      <p class="pw-hint">what's my name?</p>
+      <input id="pw-input" class="pw-input" type="password" placeholder="answer in lowercase" autocomplete="off">
+      <p class="pw-error hidden" id="pw-error">wrong. try again.</p>
+      <button id="pw-submit" class="pw-btn">enter <span class="btn-arr">→</span></button>
+    </div>
+  </div>
+
+  <!-- Pinterest Board Overlay -->
+  <div id="pin-overlay" class="pin-overlay hidden">
+    <div class="pin-overlay-header">
+      <div class="pin-header-left">
+        <span class="pin-folder-name" id="pin-folder-name"></span>
+        <span class="pin-count" id="pin-count"></span>
+      </div>
+      <button class="pin-close" id="pin-close">✕</button>
+    </div>
+    <div class="pin-board" id="pin-board"></div>
+    <!-- Single image zoom -->
+    <div id="pin-zoom" class="pin-zoom hidden">
+      <div class="pin-zoom-backdrop" id="pin-zoom-backdrop"></div>
+      <button class="pin-zoom-close" id="pin-zoom-close">✕</button>
+      <button class="pin-zoom-nav pin-zoom-prev" id="pin-zoom-prev">‹</button>
+      <img id="pin-zoom-img" src="" alt="">
+      <button class="pin-zoom-nav pin-zoom-next" id="pin-zoom-next">›</button>
+    </div>
+  </div>
+
+  <div id="page">
+
+    <!-- HERO -->
+    <header class="hero">
+      <div class="hero-bg-text" aria-hidden="true">CARMY</div>
+      <div class="hero-inner">
+        <div class="pfp-block">
+          <div class="pfp-frame">
+            <img id="pfp" src="Gallery/pfp.jpg" alt="pfp">
+          </div>
+        </div>
+        <div class="hero-text">
+          <p class="hero-tag">— personal space</p>
+          <h1 class="hero-name">Carmy</h1>
+          <div class="hero-meta">
+            <span>freshmen</span><span class="sep">·</span>
+            <span>CCE / BSIT</span><span class="sep">·</span>
+            <span>19</span>
+          </div>
+          <p class="hero-bio">existing loudly in silence.<br>always somewhere between exhausted and curious.</p>
+          <div class="hero-socials">
+            <a href="https://www.facebook.com/aiinshi" class="soc-link" target="_blank">facebook</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-rule">
+        <span class="rule-line"></span>
+        <span class="rule-glyph">✦</span>
+        <span class="rule-line"></span>
+      </div>
+    </header>
+
+    <!-- BODY GRID -->
+    <div class="body-grid">
+
+      <!-- FEED -->
+      <section class="feed-col">
+        <div class="col-label">/ newsfeed</div>
+        <div class="feed-list" id="feed-list"></div>
+      </section>
+
+      <!-- SIDEBAR -->
+      <aside class="side-col">
+
+        <div class="widget roulette-widget">
+          <div class="widget-label">/ russian roulette</div>
+          <div class="roulette-card">
+            <span class="rc-c tl"></span><span class="rc-c tr"></span>
+            <span class="rc-c bl"></span><span class="rc-c br"></span>
+            <div id="note-display">
+              <p class="note-placeholder">spin the chamber.</p>
+            </div>
+            <button id="show-random-note-btn">
+              pull the trigger <span class="btn-arr">→</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="widget highlights-widget">
+          <div class="widget-label">/ highlights</div>
+          <div class="highlights-grid" id="highlights-grid">
+            <p class="highlights-empty">loading...</p>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
