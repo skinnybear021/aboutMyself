@@ -1,0 +1,40 @@
+name: Deploy site with current age
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "5 16 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fill in age
+        env:
+          BIRTHDATE: ${{ secrets.BIRTHDATE }}
+        run: |
+          python3 - <<'PY'
+          import os, re, datetime, zoneinfo
+          try:
+              b = datetime.date.fromisoformat(os.environ["BIRTHDATE"].strip())
+          except ValueError:
+              raise SystemExit("Set the BIRTHDATE secret as YYYY-MM-DD")
+          t = datetime.datetime.now(zoneinfo.ZoneInfo("Asia/Manila")).date()
+          age = t.year - b.year - ((t.month, t.day) < (b.month, b.day))
+          p = open("index.html").read()
+          p = re.sub(r'(<span id="age">)\d+(</span>)', rf'\g<1>{age}\g<2>', p)
+          open("index.html", "w").write(p)
+          PY
+          mkdir _site
+          cp -r index.html script.js style.css Gallery Highlights _site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4
